@@ -1,0 +1,62 @@
+.month-navigator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 16px 0;
+}
+
+.month-nav-button {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: #b0b0b0;
+  font-size: 32px;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  padding: 0;
+  line-height: 1;
+}
+
+.month-nav-button:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.month-nav-button:active {
+  transform: scale(0.95);
+}
+
+.month-display {
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2%;
+  color: #ffffff;
+  min-width: 200px;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .month-navigator {
+    gap: 16px;
+  }
+
+  .month-nav-button {
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+  }
+
+  .month-display {
+    font-size: 14px;
+    min-width: 150px;
+  }
+}

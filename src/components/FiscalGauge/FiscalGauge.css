@@ -1,0 +1,203 @@
+.fiscal-gauge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 24px;
+}
+
+.fiscal-gauge {
+  position: relative;
+  width: 320px;
+  height: 480px;
+  border-radius: 16px;
+  border: 2px solid;
+  background: rgba(30, 33, 40, 0.5);
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: border-color, box-shadow;
+}
+
+/* Estados del gauge */
+.fiscal-gauge-surplus {
+  border-color: #00c853;
+  box-shadow: 0 4px 16px rgba(0, 200, 83, 0.15);
+}
+
+.fiscal-gauge-balanced {
+  border-color: #ffa726;
+  box-shadow: 0 4px 12px rgba(255, 167, 38, 0.12);
+}
+
+.fiscal-gauge-deficit {
+  border-color: #d32f2f;
+  box-shadow: 0 4px 16px rgba(211, 47, 47, 0.15);
+  animation: deficitPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes deficitPulse {
+  0%, 100% {
+    border-width: 2px;
+    border-color: #d32f2f;
+    box-shadow: 0 4px 16px rgba(211, 47, 47, 0.12);
+  }
+  50% {
+    border-width: 3px;
+    border-color: #ef5350;
+    box-shadow: 0 4px 16px rgba(211, 47, 47, 0.2);
+  }
+}
+
+/* Escalas */
+.gauge-scale {
+  position: absolute;
+  left: 16px;
+  top: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gauge-scale-top,
+.gauge-scale-middle,
+.gauge-scale-bottom {
+  font-size: 12px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 1px;
+}
+
+/* Contenedor de relleno */
+.gauge-fill-container {
+  position: absolute;
+  left: 60px;
+  right: 20px;
+  top: 20px;
+  bottom: 20px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+}
+
+/* Relleno del gauge */
+.gauge-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 8px 8px 0 0;
+}
+
+.gauge-fill-surplus {
+  background: linear-gradient(180deg, #69f0ae 0%, #00c853 100%);
+  box-shadow: 0 -4px 12px rgba(0, 200, 83, 0.15);
+}
+
+.gauge-fill-balanced {
+  background: linear-gradient(180deg, #ffb74d 0%, #ffa726 100%);
+  box-shadow: 0 -4px 10px rgba(255, 167, 38, 0.12);
+}
+
+.gauge-fill-deficit {
+  background: linear-gradient(180deg, #ef5350 0%, #d32f2f 100%);
+  box-shadow: 0 -4px 12px rgba(211, 47, 47, 0.15);
+}
+
+/* Línea de referencia 50% */
+.gauge-reference-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-style: dashed;
+  transform: translateY(-1px);
+  pointer-events: none;
+}
+
+.gauge-reference-line::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, transparent 50%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.2) 100%);
+  background-size: 10px 100%;
+}
+
+/* Balance (número) - Más discreto, acompaña pero no grita */
+.gauge-balance {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.gauge-balance-amount {
+  font-size: 56px;
+  font-weight: 700;
+  font-family: 'SF Mono', Consolas, monospace;
+  letter-spacing: -1px;
+  line-height: 1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: color 0.5s ease;
+  opacity: 0.95;
+}
+
+.gauge-balance-amount.gauge-balance-surplus {
+  color: #69f0ae;
+}
+
+.gauge-balance-amount.gauge-balance-balanced {
+  color: #ffb74d;
+}
+
+.gauge-balance-amount.gauge-balance-deficit {
+  color: #ef5350;
+}
+
+.gauge-balance-label {
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2%;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .fiscal-gauge {
+    width: 280px;
+    height: 400px;
+  }
+
+  .gauge-balance-amount {
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  .fiscal-gauge-container {
+    padding: 24px 16px;
+    gap: 24px;
+  }
+
+  .fiscal-gauge {
+    width: 240px;
+    height: 320px;
+  }
+
+  .gauge-balance-amount {
+    font-size: 48px;
+  }
+
+  .gauge-balance-label {
+    font-size: 12px;
+  }
+}

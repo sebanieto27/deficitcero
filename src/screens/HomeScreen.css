@@ -1,0 +1,352 @@
+.home-screen {
+  min-height: 100vh;
+  background: transparent;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dashboard Header */
+.dashboard-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(26, 29, 35, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 16px 0;
+}
+
+.dashboard-header-container {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  mix-blend-mode: lighten;
+  filter: drop-shadow(0 0 12px rgba(0, 200, 83, 0.4));
+}
+
+.dashboard-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #00c853;
+}
+
+.logout-button-header {
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.logout-button-header:hover {
+  background: rgba(255, 93, 93, 0.1);
+  border-color: rgba(255, 93, 93, 0.4);
+  color: #ff5d5d;
+  transform: translateY(-1px);
+}
+
+/* Layout de 3 columnas */
+.fiscal-layout {
+  display: grid;
+  grid-template-columns: 1fr 480px 1fr;
+  gap: 32px;
+  padding: 24px 48px 48px;
+  flex: 1;
+  max-width: 1800px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.fiscal-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0;
+}
+
+.fiscal-column-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+  width: 100%;
+}
+
+/* Headers de columnas */
+.column-header {
+  padding: 16px 0;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.column-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  margin: 0;
+}
+
+/* Listas de transacciones */
+.income-list,
+.expenses-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 8px;
+}
+
+.income-list::-webkit-scrollbar,
+.expenses-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.income-list::-webkit-scrollbar-track,
+.expenses-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+.income-list::-webkit-scrollbar-thumb,
+.expenses-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+}
+
+/* Transaction items */
+.transaction-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 12px;
+  background: rgba(30, 33, 40, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.transaction-item:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(30, 33, 40, 0.8);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.transaction-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+
+.income-item .transaction-icon {
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.expense-item .transaction-icon {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.transaction-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.transaction-description {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transaction-date {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.transaction-amount {
+  font-size: 20px;
+  font-weight: 700;
+  font-family: 'SF Mono', Consolas, monospace;
+  letter-spacing: -0.5px;
+  flex-shrink: 0;
+}
+
+.income-amount {
+  color: #34d399;
+}
+
+.expense-amount {
+  color: #f87171;
+}
+
+/* Empty state */
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 14px;
+}
+
+/* Botones agregar */
+.add-button {
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 12px;
+  border: 2px dashed;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: inherit;
+}
+
+.add-income-button {
+  border-color: rgba(52, 211, 153, 0.4);
+  color: #34d399;
+}
+
+.add-income-button:hover {
+  border-style: solid;
+  background: rgba(52, 211, 153, 0.1);
+  border-color: rgba(52, 211, 153, 0.6);
+}
+
+.add-expense-button {
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #f87171;
+}
+
+.add-expense-button:hover {
+  border-style: solid;
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.6);
+}
+
+/* Botón logout */
+.logout-button {
+  padding: 12px 32px;
+  border-radius: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.logout-button:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+/* Responsive: Tablet */
+@media (max-width: 1440px) {
+  .dashboard-header-container {
+    padding: 0 32px;
+  }
+
+  .fiscal-layout {
+    grid-template-columns: 1fr 400px 1fr;
+    gap: 24px;
+    padding: 24px 32px 32px;
+  }
+}
+
+/* Responsive: Mobile */
+@media (max-width: 1024px) {
+  .dashboard-header-container {
+    padding: 0 16px;
+  }
+
+  .dashboard-logo {
+    width: 28px;
+    height: 28px;
+  }
+
+  .dashboard-name {
+    font-size: 16px;
+  }
+
+  .logout-button-header {
+    padding: 8px 16px;
+    font-size: 13px;
+  }
+
+  .fiscal-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 24px 16px;
+  }
+
+  .fiscal-column-center {
+    order: -1;
+  }
+
+  .fiscal-column-income {
+    order: 1;
+  }
+
+  .fiscal-column-expenses {
+    order: 2;
+  }
+
+  .income-list,
+  .expenses-list {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-logo {
+    width: 24px;
+    height: 24px;
+  }
+
+  .dashboard-name {
+    font-size: 14px;
+  }
+
+  .logout-button-header {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+}

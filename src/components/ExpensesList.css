@@ -1,0 +1,333 @@
+.expenses-list {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.expenses-list.empty {
+  padding: 80px 20px;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 48px 24px;
+  background: rgba(255, 255, 255, 0.015);
+  border-radius: 16px;
+  border: 2px dashed rgba(255, 255, 255, 0.06);
+}
+
+.empty-icon {
+  font-size: 56px;
+  opacity: 0.3;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: -0.3px;
+}
+
+.empty-hint {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.35);
+  line-height: 1.4;
+}
+
+.expenses-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.expenses-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.4px;
+}
+
+.expenses-count {
+  background: rgba(211, 47, 47, 0.12);
+  color: #d32f2f;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1.5px solid rgba(211, 47, 47, 0.25);
+}
+
+/* Filtros de ordenamiento */
+.sort-filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 0 2px;
+}
+
+.sort-btn {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.025);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sort-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.7);
+  transform: translateY(-1px);
+}
+
+.sort-btn.active {
+  background: rgba(211, 47, 47, 0.12);
+  border-color: rgba(211, 47, 47, 0.35);
+  color: #d32f2f;
+}
+
+.sort-btn:active {
+  transform: translateY(0);
+}
+
+/* Grid de gastos */
+.expenses-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Cards de gastos */
+.expense-card {
+  background: rgba(255, 255, 255, 0.015);
+  border: 2px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.expense-card:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Sistema de colores inteligente para gastos */
+/* LOW: Gasto menor (<5% del ingreso) - gris neutro */
+.expense-card.low {
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+.expense-card.low:hover {
+  border-color: rgba(148, 163, 184, 0.35);
+  box-shadow: 0 4px 12px rgba(148, 163, 184, 0.08);
+}
+
+.expense-card.low .expense-amount {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.expense-card.low .expense-percentage {
+  color: rgba(148, 163, 184, 0.7);
+}
+
+/* MEDIUM: Gasto moderado (5-10%) - amarillo suave */
+.expense-card.medium {
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+.expense-card.medium:hover {
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.1);
+}
+
+.expense-card.medium .expense-amount {
+  color: #fbbf24;
+}
+
+.expense-card.medium .expense-percentage {
+  color: rgba(245, 158, 11, 0.75);
+}
+
+/* HIGH: Gasto importante (10-25%) - naranja/rojo suave */
+.expense-card.high {
+  border-color: rgba(249, 115, 22, 0.3);
+}
+
+.expense-card.high:hover {
+  border-color: rgba(249, 115, 22, 0.5);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.12);
+}
+
+.expense-card.high .expense-amount {
+  color: #fb923c;
+}
+
+.expense-card.high .expense-percentage {
+  color: rgba(249, 115, 22, 0.8);
+}
+
+/* CRITICAL: Gasto crítico (>25%) - rojo fuerte */
+.expense-card.critical {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.03);
+}
+
+.expense-card.critical:hover {
+  border-color: rgba(239, 68, 68, 0.6);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
+}
+
+.expense-card.critical .expense-amount {
+  color: #ef4444;
+  font-weight: 800;
+}
+
+.expense-card.critical .expense-percentage {
+  color: rgba(239, 68, 68, 0.9);
+  font-weight: 700;
+}
+
+/* Estado deleting */
+.expense-card.deleting {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Línea de "ajuste" - animación de corte */
+.ajuste-line {
+  position: absolute;
+  top: 50%;
+  left: -10%;
+  width: 120%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #d32f2f, transparent);
+  transform: translateY(-50%);
+  transform-origin: center;
+  z-index: 10;
+  box-shadow: 0 0 12px #d32f2f;
+}
+
+/* Header del card */
+.expense-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.expense-description {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.4;
+  flex: 1;
+  letter-spacing: -0.2px;
+}
+
+.expense-date {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* Body del card */
+.expense-card-body {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.expense-amount {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.expense-percentage {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(211, 47, 47, 0.8);
+}
+
+/* Botón de eliminar */
+.delete-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(211, 47, 47, 0.3);
+  background: rgba(211, 47, 47, 0.1);
+  color: #d32f2f;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.2s ease;
+  z-index: 5;
+}
+
+.expense-card:hover .delete-btn {
+  opacity: 1;
+}
+
+.delete-btn:hover {
+  background: rgba(211, 47, 47, 0.2);
+  border-color: rgba(211, 47, 47, 0.6);
+  transform: scale(1.1);
+}
+
+.delete-btn:active {
+  transform: scale(0.95);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .expenses-list {
+    padding: 0;
+  }
+
+  .expenses-header h3 {
+    font-size: 18px;
+  }
+
+  .expense-card {
+    padding: 14px;
+  }
+
+  .expense-amount {
+    font-size: 18px;
+  }
+
+  .delete-btn {
+    opacity: 1; /* Siempre visible en móvil */
+  }
+}

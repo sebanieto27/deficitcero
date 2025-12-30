@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Limpiar Sesión - Financial Bubble</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #000000 0%, #1a1a2e 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: white;
+        }
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin: 0 0 20px;
+        }
+        p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin: 20px 0;
+            opacity: 0.9;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            margin: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1em;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        .btn-danger:hover {
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+        }
+        .status {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(0, 255, 0, 0.1);
+            border-radius: 10px;
+            display: none;
+        }
+        .status.show {
+            display: block;
+        }
+        code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Limpiar Sesión</h1>
+        <p>
+            Si estás teniendo problemas para iniciar sesión, haz clic en el botón de abajo para limpiar tu sesión local.
+        </p>
+        <p>
+            Esto eliminará cualquier token inválido guardado en tu navegador.
+        </p>
+        
+        <button class="btn btn-danger" onclick="clearSession()">
+            🗑️ Limpiar Sesión
+        </button>
+        
+        <a href="/" class="btn">
+            🏠 Volver a la App
+        </a>
+        
+        <div id="status" class="status">
+            <p>✅ Sesión limpiada exitosamente</p>
+            <p>Ahora puedes <a href="/" style="color: #667eea;">volver a la aplicación</a> y registrarte.</p>
+        </div>
+
+        <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);">
+            <h3>📝 Instrucciones de Uso</h3>
+            <p style="text-align: left; max-width: 400px; margin: 20px auto;">
+                <strong>Primera vez:</strong><br>
+                1. Haz clic en "Registrarse"<br>
+                2. Ingresa tu email (ejemplo: <code>tu@email.com</code>)<br>
+                3. Crea una contraseña (mínimo 6 caracteres)<br>
+                4. ¡Listo! Ya puedes usar la app
+            </p>
+            <p style="text-align: left; max-width: 400px; margin: 20px auto;">
+                <strong>Si ya tienes cuenta:</strong><br>
+                1. Haz clic en "Iniciar Sesión"<br>
+                2. Ingresa tu email y contraseña<br>
+                3. Si olvidaste tu contraseña, debes crear una nueva cuenta con otro email
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function clearSession() {
+            localStorage.clear();
+            sessionStorage.clear();
+            document.getElementById('status').classList.add('show');
+            setTimeout(() => {
+                window.location.href = '/';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

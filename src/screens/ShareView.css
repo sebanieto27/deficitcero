@@ -1,0 +1,100 @@
+.share-view {
+  min-height: 100vh;
+  background: #0E0E0E;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.share-view.loading,
+.share-view.error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-spinner {
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.6);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+.error-message {
+  text-align: center;
+  padding: 48px 24px;
+  max-width: 500px;
+}
+
+.error-icon {
+  font-size: 64px;
+  display: block;
+  margin-bottom: 24px;
+}
+
+.error-message h2 {
+  font-size: 24px;
+  margin: 0 0 16px;
+  color: #ff6b6b;
+}
+
+.error-message p {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.6;
+}
+
+.share-header {
+  padding: 32px 48px 24px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.share-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.share-icon {
+  font-size: 18px;
+}
+
+.share-info h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.share-period {
+  margin: 0;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.share-footer {
+  padding: 24px;
+  text-align: center;
+  border-top: 2px solid rgba(255, 255, 255, 0.1);
+  margin-top: auto;
+}
+
+.share-footer p {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.4);
+}

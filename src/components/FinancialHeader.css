@@ -1,0 +1,260 @@
+.financial-header {
+  width: 100%;
+  padding: 32px 48px;
+  background: rgba(26, 29, 35, 0.6);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  position: relative;
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.contextual-message {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 32px;
+  border-radius: 12px;
+  margin: 0 auto;
+  max-width: 1200px;
+  border: 2px solid;
+  backdrop-filter: blur(8px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.contextual-message .message-icon {
+  font-size: 40px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+}
+
+.message-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.contextual-message .message-text {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.message-subtext {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.85;
+  letter-spacing: 0;
+}
+
+/* Estados del mensaje */
+.contextual-message.surplus {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #34d399;
+}
+
+.contextual-message.balanced {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.5);
+  color: #60a5fa;
+}
+
+.contextual-message.caution {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #fbbf24;
+}
+
+.contextual-message.warning {
+  background: rgba(249, 115, 22, 0.12);
+  border-color: rgba(249, 115, 22, 0.5);
+  color: #fb923c;
+}
+
+.contextual-message.critical {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.6);
+  color: #f87171;
+  animation: pulse-critical 2.5s ease-in-out infinite;
+}
+
+.contextual-message.neutral {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.4);
+  color: #cbd5e1;
+}
+
+@keyframes pulse-critical {
+  0%, 100% {
+    border-color: rgba(239, 68, 68, 0.5);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  }
+  50% {
+    border-color: rgba(239, 68, 68, 0.7);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08), 0 0 16px rgba(239, 68, 68, 0.2);
+  }
+}
+
+/* Resumen financiero */
+.financial-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.summary-item:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.03) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.summary-item .label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  opacity: 0.7;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.summary-item .amount {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.summary-item.income {
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+
+.summary-item.income::before {
+  background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+}
+
+.summary-item.income .amount {
+  color: #34d399;
+}
+
+.summary-item.expenses {
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #f87171;
+}
+
+.summary-item.expenses::before {
+  background: linear-gradient(90deg, #ef4444 0%, #f87171 100%);
+}
+
+.summary-item.expenses .amount {
+  color: #f87171;
+}
+
+.summary-item.balance.positive {
+  border-color: rgba(34, 197, 94, 0.5);
+  color: #4ade80;
+}
+
+.summary-item.balance.positive::before {
+  background: linear-gradient(90deg, #22c55e 0%, #4ade80 100%);
+}
+
+.summary-item.balance.positive .amount {
+  color: #4ade80;
+}
+
+.summary-item.balance.low {
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #fbbf24;
+}
+
+.summary-item.balance.low::before {
+  background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+}
+
+.summary-item.balance.low .amount {
+  color: #fbbf24;
+}
+
+.summary-item.balance.negative {
+  border-color: rgba(239, 68, 68, 0.6);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0.05) 100%);
+  color: #f87171;
+}
+
+.summary-item.balance.negative::before {
+  background: linear-gradient(90deg, #ef4444 0%, #f87171 100%);
+}
+
+.summary-item.balance.negative .amount {
+  color: #f87171;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .financial-header {
+    padding: 16px;
+  }
+
+  .contextual-message {
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+
+  .contextual-message .message-icon {
+    font-size: 20px;
+  }
+
+  .contextual-message .message-text {
+    font-size: 14px;
+  }
+
+  .financial-summary {
+    gap: 12px;
+  }
+
+  .summary-item {
+    padding: 12px;
+  }
+
+  .summary-item .amount {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .financial-summary {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,60 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: financial_bubble_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: financial_bubble
+      MYSQL_USER: financial_user
+      MYSQL_PASSWORD: financial_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./server/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: financial_bubble_backend
+    restart: always
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - DB_HOST=mysql
+      - DB_USER=financial_user
+      - DB_PASSWORD=financial_pass
+      - DB_NAME=financial_bubble
+      - JWT_SECRET=tu-secret-key-super-segura-cambiame-en-produccion
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  financial-bubble:
+    build: .
+    container_name: financial_bubble_app
+    restart: always
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=http://localhost:3001
+    depends_on:
+      mysql:
+        condition: service_healthy
+      backend:
+        condition: service_started
+    command: npm run dev
+
+volumes:
+  mysql_data:
